@@ -1,7 +1,7 @@
 import {
     SiPython, SiPytorch, SiHuggingface, SiOpenai, SiLangchain,
     SiPandas, SiNumpy, SiScikitlearn, SiFastapi, SiDocker,
-    SiGit, SiGithub, SiPostman, SiAmazon, SiLinux
+    SiGit, SiAmazon, SiLinux
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
 

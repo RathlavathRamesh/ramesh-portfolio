@@ -1,6 +1,5 @@
 // constants/experiences.ts
-import { SiCentos, SiNextdotjs, SiMongodb } from "react-icons/si";
-import { IconType } from "react-icons";
+import { } from "react-icons/si";
 
 export interface Experience {
   iconUrl: string;
