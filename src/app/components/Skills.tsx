@@ -15,14 +15,15 @@ const Skills = () => {
                     <Image
                         src="/Assets/skills_logo.jpg"
                         alt="RGUKT Basar Campus"
-                        className="w-full h-full object-cover opacity-10 dark:opacity-20"
+                        fill
+                        className="object-cover opacity-10 dark:opacity-20"
                     />
                 </div>
             </div>
 
             <div className="relative z-10 max-w-6xl mx-auto">
                 <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white mb-12">
-                <FaCode className="inline mr-2 text-pink-500" />
+                    <FaCode className="inline mr-2 text-pink-500" />
                     My Technical Skills
                 </h2>
 

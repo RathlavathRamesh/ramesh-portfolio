@@ -27,6 +27,8 @@ const TimelineCardWithImage: FC<TimelineCardImageProps> = ({
                     <Image
                         src={imageUrl}
                         alt="logo"
+                        width={32}
+                        height={32}
                         className="w-8 h-8 object-contain rounded"
                     />
                     <h3 className="text-xl font-semibold">{title}</h3>

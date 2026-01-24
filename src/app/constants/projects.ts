@@ -1,5 +1,14 @@
 export const projects = [
     {
+        title: "Ego-45M: Custom LLM from Scratch",
+        description:
+            "Architected, trained, and deployed a 45M parameter GPT-2 style language model. Implemented custom Transformer modules (Pre-LN, Fused Attention) in PyTorch, trained on FineWeb-Edu, and deployed to Hugging Face Spaces.",
+        tech: ["PyTorch", "Hugging Face", "CUDA", "Transformers"],
+        live: "https://huggingface.co/spaces/RameshRathod/ego-45m-model",
+        github: "https://github.com/Prayanshuthakur/EGO1",
+        image: "/Assets/GptModel.png", // Custom architecture diagram
+    },
+    {
         title: "AI-Powered Personalized Learning Path Generator (MCP)",
         description:
             "Developed a personalized roadmap generator using Python & Streamlit, leveraging OpenAI's GPT API to build tailored learning journeys based on user skill goals.",
@@ -8,25 +17,16 @@ export const projects = [
         github: "https://github.com/RathlavathRamesh/MCP-PIDREAM-STREAMLITE-APP",
         image: "/Assets/project-ai.jpg",
     },
-   
     {
-        title: "Campus Committee Management Platform",
+        title: "Raksha Setu: AI Disaster Response System",
         description:
-            "A role-based portal for committee members and faculty to manage student complaints, notices, and discussions. Improved collaboration within the RGUKT campus.",
-        tech: ["React", "Node.js", "MongoDB", "Express"],
-        live: "https://rgukt-committees.vercel.app/",
-        github: "https://github.com/Nikhildyag/RGUKT-Committees",
-        image: "/Assets/project-campus.jpg",
+            "A Smart Disaster Management Platform featuring an AI Veracity Judge (Gemini 2.5) to detect fake news, a RAG pipeline for retrieval of safety protocols, and automated incident triage. Built for the OpenAI Buildathon.",
+        tech: ["GenAI", "RAG", "Flask", "Gemini 2.5"],
+        live: "https://openai-nxtwae-buildathon.vercel.app/",
+        github: "https://github.com/RathlavathRamesh/OPENAI-NXTWAE-BUILDATHON",
+        image: "/Assets/raksha_setu_image.png",
     },
-    {
-        title: "Jobby App",
-        description:
-            "A full-featured job search application with JWT-based login, job details page, and persistent authentication using React Router and local storage.",
-        tech: ["React", "JavaScript", "CSS", "API"],
-        live: "https://jobby-app-new-vs-code-git-main-rathlavath-rameshs-projects.vercel.app/",
-        github: "https://github.com/RathlavathRamesh/jobbyAppNewVsCode",
-        image: "/Assets/project-jobby.jpg",
-    },
+
 ];
 
 

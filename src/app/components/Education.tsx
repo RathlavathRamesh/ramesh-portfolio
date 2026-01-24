@@ -16,7 +16,8 @@ const Education: FC = () => {
                 <Image
                     src="/Assets/rgukt_logo_light.jpeg"
                     alt="RGUKT Basar Campus"
-                    className="w-full h-full object-cover opacity-10 dark:opacity-20"
+                    fill
+                    className="object-cover opacity-10 dark:opacity-20"
                 />
             </div>
 

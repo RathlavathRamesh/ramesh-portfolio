@@ -32,9 +32,9 @@ export default function Hero() {
                     <Typewriter
                         words={[
                             "Associate AI Engineer",
-                            "GenAI Enthusiast",
-                            "RAG Architect",
-                            "Full-Stack & ML Developer",
+                            "LLM Architect",
+                            "RAG Specialist",
+                            "Applied ML Engineer",
                         ]}
                         loop={0}
                         cursor

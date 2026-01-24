@@ -18,7 +18,7 @@ export default function AboutSection() {
                 >
                     <div className="w-72 h-72 relative rounded-lg overflow-hidden shadow-lg shadow-blue-500/20">
                         <Image
-                            src="/my-application-photo.jpg"
+                            src="/ApplicationPhoto2.jpeg"
                             alt="Ramesh Nayak Rathlavath"
                             fill
                             className="object-cover"
@@ -42,7 +42,11 @@ export default function AboutSection() {
                     </p>
 
                     <p className="text-md leading-relaxed">
-                        During my academic journey, I actively engaged in hands-on learning and real-world projects through platforms like NxtWave CCBP 4.0. This helped me sharpen my skills in both **Full-Stack Development (MERN)** and **Machine Learning**. I further expanded into **GenAI**, **RAG pipelines**, and **LangChain**.
+                        My journey began with strong Computer Science fundamentals at RGUKT Basar, but my passion quickly converged on <strong>Artificial Intelligence</strong>. I moved beyond traditional development to specialize in **building Large Language Models from scratch**, designing scalable **RAG pipelines**, and optimizing AI inference.
+                    </p>
+
+                    <p className="text-md leading-relaxed">
+                        I am currently deeply focused on **Generative AI Engineering**. My recent work involves training custom Transformers (like my **Ego-45M** model), fine-tuning open-source LLMs, and building agentic workflows using **LangChain** and **Vector Databases**.
                     </p>
 
                     <p className="text-md leading-relaxed">
