@@ -24,7 +24,7 @@ This is a fully responsive, dark-mode-supported portfolio built with **Next.js**
 
 ## 🌐 Live Site
 
-[🔗 View Portfolio on Vercel](https://your-portfolio-url.vercel.app)
+[🔗 View Portfolio on Vercel](https://ramesh-portfolio-k479.vercel.app/)
 
 ## 🚀 Getting Started Locally
 
