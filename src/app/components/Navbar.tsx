@@ -1,120 +1,111 @@
-'use client';
-import { useEffect, useState } from 'react';
-import { Link } from 'react-scroll';
-import { FiMenu, FiX, FiSun, FiMoon } from 'react-icons/fi';
-import { navLinks } from '../constants/navbar_items';
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { FiArrowUpRight, FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
+import { resume } from "../constants/contact";
+
+const sections = ["Home", "Projects", "Experience", "About", "Contact"];
 
 export default function Navbar() {
-    const [menuOpen, setMenuOpen] = useState(false);
-    const [darkMode, setDarkMode] = useState(false);
+  const [active, setActive] = useState("home");
+  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
 
-    const toggleMenu = () => setMenuOpen(!menuOpen);
-    const closeMenu = () => setMenuOpen(false);
-
-    const toggleDarkMode = () => {
-        const newMode = !darkMode;
-        setDarkMode(newMode);
-        if (newMode) {
-            document.documentElement.classList.add('dark');
-            localStorage.setItem('theme', 'dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-            localStorage.setItem('theme', 'light');
-        }
+  useEffect(() => {
+    const blocks = sections.map((section) => document.getElementById(section.toLowerCase())!);
+    function update() {
+      const bottom =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
+      const current = blocks.filter((b) => b.getBoundingClientRect().top <= 135).pop();
+      setActive(bottom ? "contact" : (current?.id ?? "home"));
+    }
+    function close(event: KeyboardEvent) {
+      if (event.key === "Escape" && menu.current?.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        menu.current.focus();
+      }
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    window.addEventListener("keydown", close);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      window.removeEventListener("keydown", close);
     };
+  }, []);
 
-    useEffect(() => {
-        const storedTheme = localStorage.getItem('theme');
-        if (storedTheme === 'dark') {
-            setDarkMode(true);
-            document.documentElement.classList.add('dark');
-        }
-    }, []);
+  function toggleTheme() {
+    const root = document.documentElement;
+    const theme = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = theme;
+    try {
+      localStorage.setItem("rn-theme", theme);
+    } catch {
+      /* Session-only preference. */
+    }
+  }
 
-    // Auto-close on scroll
-    useEffect(() => {
-        const handleScroll = () => {
-            if (menuOpen) closeMenu();
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, [menuOpen]);
-
-    return (
-        <nav className="fixed top-0 left-0 right-0 bg-black/70 backdrop-blur-md z-50 shadow-md">
-            <div className="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-                <h1 className="text-xl font-bold text-blue-400 cursor-pointer">
-                    Ramesh
-                </h1>
-
-                {/* Desktop Menu */}
-                <ul className="hidden md:flex gap-6 text-white text-sm font-medium">
-                    {navLinks.map((link) => (
-                        <li key={link.id}>
-                            <Link
-                                to={link.id}
-                                smooth={true}
-                                duration={500}
-                                offset={-80}
-                                spy={true}
-                                activeClass="text-blue-400 underline"
-                                className="cursor-pointer transition hover:text-blue-400"
-                            >
-                                {link.label}
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-
-                {/* Dark Mode Toggle */}
-                <div
-                    className="hidden md:block text-white text-xl cursor-pointer"
-                    onClick={toggleDarkMode}
-                >
-                    {darkMode ? <FiSun /> : <FiMoon />}
-                </div>
-
-                {/* Mobile Menu Button */}
-                <div className="md:hidden flex gap-4 items-center">
-                    <div
-                        className="text-white text-xl cursor-pointer"
-                        onClick={toggleDarkMode}
-                    >
-                        {darkMode ? <FiSun /> : <FiMoon />}
-                    </div>
-                    <div
-                        className="text-white text-2xl cursor-pointer"
-                        onClick={toggleMenu}
-                    >
-                        {menuOpen ? <FiX /> : <FiMenu />}
-                    </div>
-                </div>
-            </div>
-
-            {/* Mobile Dropdown */}
-            <div
-                className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${menuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                    }`}
-            >
-                <ul className="flex flex-col bg-black/90 px-4 pb-4 text-white font-medium">
-                    {navLinks.map((link) => (
-                        <li key={link.id}>
-                            <Link
-                                to={link.id}
-                                smooth={true}
-                                duration={500}
-                                offset={-80}
-                                spy={true}
-                                onClick={closeMenu}
-                                activeClass="text-blue-400 underline"
-                                className="block py-2 cursor-pointer transition hover:text-blue-400"
-                            >
-                                {link.label}
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-            </div>
+  return (
+    <header
+      className="header"
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget))
+          setOpen(false);
+      }}
+    >
+      <div className="shell topbar">
+        <a
+          className="brand"
+          href="#home"
+          aria-label="Ramesh Nayak Rathlavath, home"
+          onClick={() => setOpen(false)}
+        >
+          <svg viewBox="0 0 70 36" width="60" height="32" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M2 33V3h15c14 0 15 19 3 20l9 10h-9L8.8 17H17a3.8 3.8 0 0 0 0-7.6H9V33ZM30 33V3h6.3L51 21.5V3h6.8v30h-6.3L36.8 14.5V33Z"
+            />
+            <circle cx="65" cy="29.5" r="3.8" fill="var(--accent)" />
+          </svg>
+        </a>
+        <div className="nav-actions">
+          <button className="theme icon-btn" aria-label="Toggle color theme" onClick={toggleTheme}>
+            <FiSun className="sun" />
+            <FiMoon className="moon" />
+          </button>
+          <a className="resume-link" href={resume} target="_blank" rel="noreferrer">
+            Resume <FiArrowUpRight />
+          </a>
+          <button
+            className="menu icon-btn"
+            ref={menu}
+            aria-controls="nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <FiX /> : <FiMenu />}
+          </button>
+        </div>
+        <nav id="nav" aria-label="Main" className={open ? "expanded" : ""}>
+          {sections.map((label) => {
+            const id = label.toLowerCase();
+            return (
+              <a
+                key={id}
+                href={"#" + id}
+                aria-current={active === id ? "location" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {label}
+              </a>
+            );
+          })}
         </nav>
-    );
+      </div>
+      {open && <div className="scrim" onClick={() => setOpen(false)} />}
+    </header>
+  );
 }

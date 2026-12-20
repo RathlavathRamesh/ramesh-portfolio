@@ -1,33 +1,6 @@
-import {
-    SiPython, SiPytorch, SiHuggingface, SiOpenai, SiLangchain,
-    SiPandas, SiNumpy, SiScikitlearn, SiFastapi, SiDocker,
-    SiGit, SiAmazon, SiLinux
-} from "react-icons/si";
-import { VscVscode } from "react-icons/vsc";
-
-export const skills = {
-    "Core AI/ML": [
-        { name: "Python", icon: SiPython },
-        { name: "PyTorch", icon: SiPytorch },
-        { name: "Transformers", icon: SiHuggingface }, // Using HF icon as proxy
-        { name: "Scikit-learn", icon: SiScikitlearn },
-        { name: "NumPy", icon: SiNumpy },
-        { name: "Pandas", icon: SiPandas },
-    ],
-    "GenAI & LLMs": [
-        { name: "OpenAI API", icon: SiOpenai },
-        { name: "LangChain", icon: SiLangchain },
-        { name: "Hugging Face", icon: SiHuggingface },
-        { name: "RAG Systems", image: "/Assets/rag-icon.png" },
-        { name: "Vector DBs", image: "/Assets/vector-icon.png" },
-        { name: "LLM Fine-tuning", image: "/Assets/project-ai.jpg" }, // Placeholder
-    ],
-    "Deployment & Tools": [
-        { name: "FastAPI", icon: SiFastapi },
-        { name: "Docker", icon: SiDocker },
-        { name: "AWS", icon: SiAmazon },
-        { name: "Git", icon: SiGit },
-        { name: "Linux", icon: SiLinux },
-        { name: "VS Code", icon: VscVscode },
-    ],
-};
+export const skills = [
+  ["Agents & evaluation", "Python, LangGraph, LangChain, MCP, RAG, Harbor"],
+  ["Model development", "PyTorch, Hugging Face, LoRA, FlashAttention, MLflow"],
+  ["Voice & speech", "Pipecat, LiveKit, Azure Speech, Whisper"],
+  ["APIs & infrastructure", "FastAPI, TypeScript, Next.js, PostgreSQL, Redis, Docker, Azure"],
+];

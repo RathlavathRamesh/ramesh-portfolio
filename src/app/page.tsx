@@ -1,31 +1,26 @@
-import AboutSection from "./components/AboutSection";
-import Certifications from "./components/Certifications";
-import Contact from "./components/Contact";
-import DarkModeToggle from "./components/DarkModetoggle";
-import Education from "./components/Education";
-import Experience from "./components/Experience";
-import Footer from "./components/Footer";
 import HeroSection from "./components/HeroSection";
 import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
-import ScrollToTop from "./components/ScrollToTop";
-import Skills from "./components/Skills";
+import Experience from "./components/Experience";
+import AboutSection from "./components/AboutSection";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
 export default function HomePage() {
   return (
     <>
+      <a className="skip" href="#projects">
+        Skip to projects
+      </a>
       <Navbar />
-      <ScrollToTop />
-      <HeroSection />
-      <AboutSection />
-      <Education />
-      <Skills />
-      <Projects />
-      <Experience />
-      <Certifications />
-      <Contact />
+      <main>
+        <HeroSection />
+        <Projects />
+        <Experience />
+        <AboutSection />
+        <Contact />
+      </main>
       <Footer />
-      <DarkModeToggle />
     </>
   );
 }
