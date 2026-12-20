@@ -1,21 +1,57 @@
 "use client";
-import { FC } from "react";
-import ContactCardGroup from "./ContactGroup";
-import { codingProfiles, socialContacts } from "../constants/contact";
 
-const Contact: FC = () => {
-    return (
-        <section id="contact" className="py-16 px-6 bg-gray-100 dark:bg-gray-900">
-            <h2 className="text-3xl font-bold mb-12 text-center text-gray-800 dark:text-white">
-                🤝 Get in Touch
-            </h2>
+import { useState } from "react";
+import { FiArrowUpRight, FiCheck, FiCopy } from "react-icons/fi";
+import { email, profiles } from "../constants/contact";
 
-            <div className="max-w-5xl mx-auto grid gap-10 md:grid-cols-2">
-                <ContactCardGroup title="📬 Social & Personal Links" items={socialContacts} />
-                <ContactCardGroup title="🧠 Coding Profiles" items={codingProfiles} />
-            </div>
-        </section>
-    );
-};
+export default function Contact() {
+  const [message, setMessage] = useState("");
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setMessage("Email copied");
+    } catch {
+      setMessage("Select the email address to copy it.");
+    }
+    setTimeout(() => setMessage(""), 3000);
+  }
 
-export default Contact;
+  return (
+    <section className="band" id="contact" aria-labelledby="contact-title">
+      <div className="section shell connect">
+        <div>
+          <div className="status">
+            <span />
+            Open to opportunities
+          </div>
+          <h2 id="contact-title">
+            Let’s talk<span>.</span>
+          </h2>
+          <p>I’m interested in AI engineering, applied ML and forward deployed roles.</p>
+          <div className="email">
+            <a href={"mailto:" + email}>
+              {email}
+              <FiArrowUpRight />
+            </a>
+            <button
+              className="icon-btn"
+              aria-label="Copy email address"
+              title="Copy email"
+              onClick={copy}
+            >
+              {message === "Email copied" ? <FiCheck /> : <FiCopy />}
+            </button>
+            <small role="status">{message}</small>
+          </div>
+        </div>
+        <div className="profiles">
+          {Object.entries(profiles).map(([site, href]) => (
+            <a key={site} href={href} target="_blank" rel="noreferrer">
+              {site} <FiArrowUpRight />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

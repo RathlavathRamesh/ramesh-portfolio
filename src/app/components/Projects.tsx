@@ -1,77 +1,114 @@
 "use client";
-import { FC } from "react";
-import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
-import { projects } from "../constants/projects";
-import { FaProjectDiagram } from "react-icons/fa";
-import Image from "next/image";
 
-const Projects: FC = () => {
-    return (
-        <section id="projects" className="py-20 bg-white dark:bg-gray-950">
-            <div className="max-w-6xl mx-auto px-6">
-                <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white mb-12">
-                    <FaProjectDiagram className="inline mr-2 text-orange-700" />
-                    Featured Projects
-                </h2>
-                <div className="grid gap-10 sm:grid-cols-1 md:grid-cols-2">
-                    {projects.map((project, idx) => (
-                        <div
-                            key={idx}
-                            className="bg-gray-100 dark:bg-gray-900 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition"
-                        >
-                            <Image
-                                src={project.image}
-                                alt={project.title}
-                                width={500}
-                                height={300}
-                                className="w-full h-48 object-cover"
-                            />
-                            <div className="p-6">
-                                <h3 className="text-xl font-semibold text-gray-800 dark:text-white">
-                                    {project.title}
-                                </h3>
-                                <p className="text-sm text-gray-600 dark:text-gray-300 mt-2">
-                                    {project.description}
-                                </p>
-                                <div className="flex flex-wrap gap-2 mt-4">
-                                    {project.tech.map((tech, i) => (
-                                        <span
-                                            key={i}
-                                            className="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-2 py-1 rounded text-xs"
-                                        >
-                                            {tech}
-                                        </span>
-                                    ))}
-                                </div>
-                                <div className="flex gap-4 mt-6">
-                                    {project.live && (
-                                        <a
-                                            href={project.live}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
-                                        >
-                                            <FaExternalLinkAlt /> Live
-                                        </a>
-                                    )}
-                                    {project.github && (
-                                        <a
-                                            href={project.github}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-gray-700 dark:text-gray-300 hover:underline flex items-center gap-1"
-                                        >
-                                            <FaGithub /> Code
-                                        </a>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-};
+import { useRef } from "react";
+import { FiArrowUpRight, FiArrowRight, FiGithub, FiX } from "react-icons/fi";
+import { projects, type Project } from "../constants/projects";
+import { profiles } from "../constants/contact";
+import ProjectArt from "./ProjectArt";
 
-export default Projects;
+function ProjectCard({ project }: { project: Project }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const titleId = project.id + "-title";
+  return (
+    <article className="project">
+      <ProjectArt id={project.id} />
+      <div className="project-copy">
+        <span className="eyebrow">{project.area}</span>
+        <h3>
+          <button aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+            {project.name}
+            <span className="arrow">
+              <FiArrowUpRight />
+            </span>
+          </button>
+        </h3>
+        <p>{project.intro}</p>
+        <ul className="tags">
+          {project.tools.map((tool) => (
+            <li key={tool}>{tool}</li>
+          ))}
+        </ul>
+      </div>
+      <dialog
+        ref={dialog}
+        aria-labelledby={titleId}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+      >
+        <div className="case">
+          <div className="case-head">
+            <span className="eyebrow">{project.area}</span>
+            <button
+              className="icon-btn"
+              aria-label="Close project"
+              onClick={() => dialog.current?.close()}
+            >
+              <FiX />
+            </button>
+          </div>
+          <h3 id={titleId}>{project.name}</h3>
+          <p>{project.context}</p>
+          <ol className="flow" aria-label="System flow">
+            {project.flow.map((step, i) => (
+              <li key={step}>
+                {i > 0 && <FiArrowRight aria-hidden="true" />}
+                {step}
+              </li>
+            ))}
+          </ol>
+          <h4>My contribution</h4>
+          <p>{project.work}</p>
+          <h4>Outcome</h4>
+          <p>{project.result}</p>
+          <ul className="tags">
+            {project.tools.map((tool) => (
+              <li key={tool}>{tool}</li>
+            ))}
+          </ul>
+          {project.repo && (
+            <a href={project.repo} className="inline-link" target="_blank" rel="noreferrer">
+              <FiGithub /> Source on GitHub <FiArrowUpRight />
+            </a>
+          )}
+        </div>
+      </dialog>
+    </article>
+  );
+}
+
+export default function Projects() {
+  return (
+    <section id="projects" className="shell section" aria-labelledby="work-title">
+      <div className="section-head">
+        <h2 id="work-title">
+          Selected work<span>.</span>
+        </h2>
+        <a
+          className="inline-link"
+          target="_blank"
+          rel="noreferrer"
+          href={profiles.GitHub + "?tab=repositories"}
+        >
+          All repositories <FiArrowUpRight />
+        </a>
+      </div>
+      <div className="project-grid">
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
+      </div>
+      <a
+        className="more-work"
+        href="https://github.com/RathlavathRamesh/MCP-PIDREAM-STREAMLITE-APP"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <FiGithub />
+        <strong>AI Learning Path Generator</strong>
+        <span>Python / Streamlit / LangChain</span>
+        <FiArrowUpRight />
+      </a>
+    </section>
+  );
+}

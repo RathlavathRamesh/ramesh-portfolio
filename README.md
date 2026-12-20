@@ -1,35 +1,38 @@
-# 🚀 Personal Developer Portfolio
+# Ramesh Nayak Rathlavath · AI Engineer
 
-This is a fully responsive, dark-mode-supported portfolio built with **Next.js** and **Tailwind CSS**. Designed to showcase your projects, experience, education, and skills in an elegant timeline format.
+[View portfolio on Vercel](https://ramesh-portfolio-k479.vercel.app/)
 
-## 📸 Preview
+![Portfolio preview](./src/app/opengraph-image.jpg)
 
-![Portfolio Screenshot](./public/preview.png) <!-- Optional preview -->
+My portfolio covers agent evaluation, conversational AI, model training and the development of Frontier AI Radar. It includes four case studies, my work history, a downloadable résumé and links to the public code.
 
-## 🛠️ Tech Stack
+## Local development
 
-- **Framework:** Next.js (React)
-- **Styling:** Tailwind CSS
-- **Icons:** React Icons
-- **Deployment:** Vercel
+Use Node.js 22 or 24 with npm.
 
-## 📂 Features
-
-- 📘 **Projects:** Dynamic cards with GitHub and live demo links  
-- 📜 **Experience:** Timeline-based career journey  
-- 🎓 **Education:** Full education history  
-- 🛠️ **Skills:** Categorized tech skills  
-- 🧾 **Certifications:** Linked achievement list  
-- 📞 **Contact Section:** Socials and resume download  
-
-## 🌐 Live Site
-
-[🔗 View Portfolio on Vercel](https://ramesh-portfolio-k479.vercel.app/)
-
-## 🚀 Getting Started Locally
-
-```bash
-git clone https://github.com/your-username/portfolio.git
-cd portfolio
-npm install
+```sh
+git clone https://github.com/RathlavathRamesh/ramesh-portfolio.git
+cd ramesh-portfolio
+npm ci
 npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). No credentials or API keys are required.
+
+## Updating the site
+
+- Edit the case studies and pipeline steps in `src/app/constants/projects.ts`. Their SVG artwork lives in `src/app/components/ProjectArt.tsx`.
+- Edit roles, skills, certificates, profile URLs and the résumé path in `src/app/constants/`.
+- The portrait and downloadable résumé live in `public/`. The display mask in `HeroSection.tsx` is specific to the current portrait.
+- Theme colors and breakpoints live in `src/app/globals.css`. The page serves the fonts locally. Motion respects the visitor’s reduced-motion preference.
+
+## Verification
+
+```sh
+npm run lint
+npm run typecheck
+npm run build
+npm start
+```
+
+Before publishing, check the menu at phone widths, tab through the project dialogs, close them with Escape, switch themes, and open the résumé. The site uses Next.js App Router, React and TypeScript.
